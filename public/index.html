@@ -371,31 +371,40 @@
         // 2. KIỂM TRA TÀI KHOẢN
         // ==========================================
 
-        function getCurrentUser() {
+        
+    function getCurrentUser() {
+    try {
+        const storedUser = localStorage.getItem("user");
 
-            try {
-
-                const storedUser = localStorage.getItem("user");
-
-                if (!storedUser) {
-                    return null;
-                }
-
-                const parsedUser = JSON.parse(storedUser);
-
-                if (!parsedUser || !parsedUser.id) {
-                    return null;
-                }
-
-                return parsedUser;
-
-            } catch (error) {
-
-                console.error("Lỗi đọc thông tin tài khoản:", error);
-
-                return null;
-            }
+        if (!storedUser) {
+            return null;
         }
+
+        const parsedUser = JSON.parse(storedUser);
+
+        if (!parsedUser || !parsedUser.username) {
+            return null;
+        }
+
+        // Admin đăng nhập bằng tài khoản mặc định,
+        // không có ID trong database.
+        if (parsedUser.username === "admin") {
+            return parsedUser;
+        }
+
+        // Tài khoản khách bắt buộc phải có ID.
+        if (!parsedUser.id) {
+            return null;
+        }
+
+        return parsedUser;
+
+    } catch (error) {
+        console.error("Lỗi đọc thông tin tài khoản:", error);
+        return null;
+    }
+}
+
 
 
         // ==========================================
@@ -894,4 +903,3 @@
 
 </body>
 </html>
-```
