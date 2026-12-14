@@ -1,48 +1,171 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý kho thuốc - Nam Nguyễn Pharma</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
-        :root { --main: #9d50bb; --bg: #f8f5ff; --edit: #f39c12; --delete: #e74c3c; }
-        body { font-family: sans-serif; background: var(--bg); padding: 20px; }
-        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        
-        .header-actions { display: flex; gap: 10px; margin-bottom: 20px; }
-        
-        .btn { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: bold; }
-        .btn-edit { background: var(--edit); }
-        .btn-delete { background: var(--delete); }
-        .btn-add { background: #2ecc71; }
-        .btn-home { background: var(--main); } /* NÚT QUAY LẠI MÀU TÍM */
-        
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
-        th { background: #f2f2f2; color: #333; }
-        .img-product { width: 50px; height: 50px; object-fit: cover; border-radius: 5px; }
+        :root {
+            --main: #9d50bb;
+            --bg: #f8f5ff;
+            --edit: #f39c12;
+            --delete: #e74c3c;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: var(--bg);
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .btn-edit {
+            background: var(--edit);
+        }
+
+        .btn-delete {
+            background: var(--delete);
+        }
+
+        .btn-add {
+            background: #2ecc71;
+        }
+
+        .btn-home {
+            background: var(--main);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #f2f2f2;
+            color: #333;
+        }
+
+        .img-product {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #f5f5f5;
+        }
 
         /* MODAL STYLE */
-        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
-        .modal-content { background: white; width: 400px; margin: 10% auto; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.2); }
-        .modal-content input, .modal-content textarea { width: 100%; margin-bottom: 10px; padding: 8px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 5px; }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            width: calc(100% - 40px);
+            max-width: 400px;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .modal-content input,
+        .modal-content textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 12px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2><i class="fas fa-pills"></i> QUẢN LÝ KHO THUỐC</h2>
-    
+
+    <h2>
+        <i class="fas fa-pills"></i>
+        QUẢN LÝ KHO THUỐC
+    </h2>
+
     <div class="header-actions">
+
         <a href="index.html" class="btn btn-home">
-            <i class="fas fa-arrow-left"></i> Quay lại Trang chủ
+            <i class="fas fa-arrow-left"></i>
+            Quay lại Trang chủ
         </a>
-        
+
         <a href="add-medicine.html" class="btn btn-add">
-            <i class="fas fa-plus"></i> Thêm thuốc mới
+            <i class="fas fa-plus"></i>
+            Thêm thuốc mới
         </a>
+
     </div>
-    
+
     <table>
         <thead>
             <tr>
@@ -52,107 +175,446 @@
                 <th>Thao tác</th>
             </tr>
         </thead>
+
         <tbody id="medicineTableBody">
-            </tbody>
+        </tbody>
     </table>
+
 </div>
 
+<!-- MODAL SỬA THUỐC -->
 <div id="editModal" class="modal">
+
     <div class="modal-content">
+
         <h3>Sửa thông tin thuốc</h3>
+
         <form id="editForm">
+
             <input type="hidden" id="editId">
+
             <label>Tên thuốc:</label>
             <input type="text" id="editName" required>
+
             <label>Giá bán:</label>
             <input type="number" id="editPrice" required>
+
             <label>Mô tả:</label>
             <textarea id="editDesc" rows="4"></textarea>
+
             <label>Ảnh mới (nếu muốn đổi):</label>
             <input type="file" id="editImage" accept="image/*">
+
             <div style="text-align: right; margin-top: 10px;">
-                <button type="button" onclick="closeModal()" style="background:#ccc; padding:8px 15px; border:none; border-radius:5px; cursor:pointer;">Hủy</button>
-                <button type="submit" class="btn btn-edit">Cập nhật</button>
+
+                <button
+                    type="button"
+                    onclick="closeModal()"
+                    style="background:#ccc; padding:8px 15px; border:none; border-radius:5px; cursor:pointer;">
+                    Hủy
+                </button>
+
+                <button type="submit" class="btn btn-edit">
+                    Cập nhật
+                </button>
+
             </div>
+
         </form>
+
     </div>
+
 </div>
 
 <script>
     const serverURL = "https://api-nam-pharma.onrender.com";
 
-    // 1. Tải danh sách thuốc
-    async function loadMedicines() {
+    // ==========================================
+    // XỬ LÝ ĐƯỜNG DẪN ẢNH
+    // ==========================================
+
+    function getProductImageUrl(image) {
+
+        const fallback = "https://via.placeholder.com/50";
+
+        if (!image) {
+            return fallback;
+        }
+
+        // Trường hợp ảnh là mảng
+        if (Array.isArray(image)) {
+            image = image[0];
+        }
+
+        if (typeof image !== "string") {
+            return fallback;
+        }
+
+        image = image.trim();
+
+        if (!image) {
+            return fallback;
+        }
+
+        // Trường hợp dữ liệu là chuỗi JSON chứa mảng ảnh
         try {
+            const parsed = JSON.parse(image);
+
+            if (Array.isArray(parsed)) {
+                image = parsed[0];
+            }
+
+        } catch (e) {
+            // Không phải JSON thì giữ nguyên đường dẫn
+        }
+
+        if (!image || typeof image !== "string") {
+            return fallback;
+        }
+
+        image = image.trim();
+
+        if (!image) {
+            return fallback;
+        }
+
+        // Nếu đã là URL đầy đủ thì giữ nguyên
+        if (/^https?:\/\//i.test(image)) {
+            return image;
+        }
+
+        // Nếu là đường dẫn bắt đầu bằng /
+        // Ví dụ: /api/images/products/1
+        if (image.startsWith("/")) {
+            return serverURL + image;
+        }
+
+        // Nếu là đường dẫn tương đối
+        return serverURL + "/" + image;
+    }
+
+
+    // ==========================================
+    // 1. TẢI DANH SÁCH THUỐC
+    // ==========================================
+
+    async function loadMedicines() {
+
+        try {
+
             const res = await fetch(`${serverURL}/api/products`);
+
+            if (!res.ok) {
+                throw new Error("HTTP Error: " + res.status);
+            }
+
             const data = await res.json();
-            const tbody = document.getElementById('medicineTableBody');
+
+            const tbody = document.getElementById("medicineTableBody");
+
             tbody.innerHTML = "";
-            
-            data.forEach(p => {
-                tbody.innerHTML += `
+
+            if (!Array.isArray(data) || data.length === 0) {
+
+                tbody.innerHTML = `
                     <tr>
-                        <td><img src="${serverURL}${p.image_urls}" class="img-product" onerror="this.src='https://via.placeholder.com/50'"></td>
-                        <td>${p.name}</td>
-                        <td>${Number(p.price).toLocaleString()}đ</td>
-                        <td>
-                            <button class="btn btn-edit" onclick="openEditModal(${p.id}, '${p.name}', ${p.price}, '${p.description || ''}')"><i class="fas fa-edit"></i> Sửa</button>
-                            <button class="btn btn-delete" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i> Xóa</button>
+                        <td colspan="4" style="text-align:center;padding:30px;color:#888;">
+                            Chưa có thuốc nào trong kho.
                         </td>
                     </tr>
                 `;
+
+                return;
+            }
+
+            data.forEach(p => {
+
+                const tr = document.createElement("tr");
+
+                // ẢNH THUỐC
+                const imageTd = document.createElement("td");
+
+                const img = document.createElement("img");
+
+                img.src = getProductImageUrl(p.image_urls);
+
+                img.className = "img-product";
+
+                img.alt = p.name || "Ảnh thuốc";
+
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = "https://via.placeholder.com/50";
+                };
+
+                imageTd.appendChild(img);
+
+
+                // TÊN THUỐC
+                const nameTd = document.createElement("td");
+
+                nameTd.textContent = p.name || "Chưa có tên";
+
+
+                // GIÁ THUỐC
+                const priceTd = document.createElement("td");
+
+                priceTd.textContent =
+                    Number(p.price || 0).toLocaleString("vi-VN") + "đ";
+
+
+                // CÁC NÚT THAO TÁC
+                const actionTd = document.createElement("td");
+
+
+                // NÚT SỬA
+                const editBtn = document.createElement("button");
+
+                editBtn.className = "btn btn-edit";
+
+                editBtn.innerHTML =
+                    '<i class="fas fa-edit"></i> Sửa';
+
+                editBtn.addEventListener("click", function () {
+
+                    openEditModal(
+                        p.id,
+                        p.name || "",
+                        p.price || 0,
+                        p.description || ""
+                    );
+
+                });
+
+
+                // NÚT XÓA
+                const deleteBtn = document.createElement("button");
+
+                deleteBtn.className = "btn btn-delete";
+
+                deleteBtn.style.marginLeft = "5px";
+
+                deleteBtn.innerHTML =
+                    '<i class="fas fa-trash"></i> Xóa';
+
+                deleteBtn.addEventListener("click", function () {
+
+                    deleteProduct(p.id);
+
+                });
+
+
+                actionTd.appendChild(editBtn);
+
+                actionTd.appendChild(deleteBtn);
+
+
+                // GHÉP DỮ LIỆU VÀO BẢNG
+                tr.appendChild(imageTd);
+
+                tr.appendChild(nameTd);
+
+                tr.appendChild(priceTd);
+
+                tr.appendChild(actionTd);
+
+                tbody.appendChild(tr);
+
             });
+
         } catch (e) {
-            console.error("Lỗi kết nối server:", e);
+
+            console.error("Lỗi tải danh sách thuốc:", e);
+
+            document.getElementById("medicineTableBody").innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align:center;color:red;padding:20px;">
+                        Không thể tải danh sách thuốc.
+                    </td>
+                </tr>
+            `;
+
         }
+
     }
 
-    // 2. Mở Modal sửa
+
+    // ==========================================
+    // 2. MỞ MODAL SỬA THUỐC
+    // ==========================================
+
     function openEditModal(id, name, price, desc) {
-        document.getElementById('editId').value = id;
-        document.getElementById('editName').value = name;
-        document.getElementById('editPrice').value = price;
-        document.getElementById('editDesc').value = desc;
-        document.getElementById('editModal').style.display = "block";
+
+        document.getElementById("editId").value = id;
+
+        document.getElementById("editName").value = name;
+
+        document.getElementById("editPrice").value = price;
+
+        document.getElementById("editDesc").value = desc;
+
+        document.getElementById("editImage").value = "";
+
+        document.getElementById("editModal").style.display = "block";
+
     }
 
+
+    // ĐÓNG MODAL
     function closeModal() {
-        document.getElementById('editModal').style.display = "none";
+
+        document.getElementById("editModal").style.display = "none";
+
     }
 
-    // 3. Gửi dữ liệu sửa lên server
-    document.getElementById('editForm').onsubmit = async (e) => {
+
+    // ==========================================
+    // 3. CẬP NHẬT THÔNG TIN THUỐC
+    // ==========================================
+
+    document.getElementById("editForm").onsubmit = async (e) => {
+
         e.preventDefault();
-        const id = document.getElementById('editId').value;
+
+        const id = document.getElementById("editId").value;
+
         const formData = new FormData();
-        formData.append('name', document.getElementById('editName').value);
-        formData.append('price', document.getElementById('editPrice').value);
-        formData.append('description', document.getElementById('editDesc').value);
-        
-        const fileInput = document.getElementById('editImage');
-        if (fileInput.files[0]) formData.append('image_urls', fileInput.files[0]);
 
-        const res = await fetch(`${serverURL}/api/products/${id}`, {
-            method: 'PUT',
-            body: formData
-        });
+        formData.append(
+            "name",
+            document.getElementById("editName").value
+        );
 
-        if (res.ok) {
-            alert("Đã cập nhật xong!");
-            closeModal();
-            loadMedicines();
+        formData.append(
+            "price",
+            document.getElementById("editPrice").value
+        );
+
+        formData.append(
+            "description",
+            document.getElementById("editDesc").value
+        );
+
+
+        const fileInput = document.getElementById("editImage");
+
+        if (fileInput.files[0]) {
+
+            formData.append(
+                "image_urls",
+                fileInput.files[0]
+            );
+
         }
+
+
+        try {
+
+            const res = await fetch(`${serverURL}/api/products/${id}`, {
+
+                method: "PUT",
+
+                body: formData
+
+            });
+
+
+            if (res.ok) {
+
+                alert("Đã cập nhật xong!");
+
+                closeModal();
+
+                loadMedicines();
+
+            } else {
+
+                const result = await res.json().catch(() => ({}));
+
+                alert(result.error || "Không thể cập nhật thuốc!");
+
+            }
+
+        } catch (error) {
+
+            console.error("Lỗi cập nhật:", error);
+
+            alert("Không thể kết nối đến server!");
+
+        }
+
     };
 
-    // 4. Xóa thuốc
+
+    // ==========================================
+    // 4. XÓA THUỐC
+    // ==========================================
+
     async function deleteProduct(id) {
-        if(confirm("Nam có chắc muốn xóa loại thuốc này?")) {
-            await fetch(`${serverURL}/api/products/${id}`, { method: 'DELETE' });
-            loadMedicines();
+
+        if (!confirm("Nam có chắc muốn xóa loại thuốc này?")) {
+            return;
         }
+
+        try {
+
+            const res = await fetch(`${serverURL}/api/products/${id}`, {
+
+                method: "DELETE"
+
+            });
+
+
+            if (res.ok) {
+
+                alert("Đã xóa thuốc thành công!");
+
+                loadMedicines();
+
+            } else {
+
+                const result = await res.json().catch(() => ({}));
+
+                alert(result.error || "Không thể xóa thuốc!");
+
+            }
+
+        } catch (error) {
+
+            console.error("Lỗi xóa thuốc:", error);
+
+            alert("Không thể kết nối đến server!");
+
+        }
+
     }
 
+
+    // ==========================================
+    // 5. ĐÓNG MODAL KHI NHẤN RA NGOÀI
+    // ==========================================
+
+    window.addEventListener("click", function (event) {
+
+        const modal = document.getElementById("editModal");
+
+        if (event.target === modal) {
+
+            closeModal();
+
+        }
+
+    });
+
+
+    // ==========================================
+    // 6. TẢI DANH SÁCH KHI MỞ TRANG
+    // ==========================================
+
     window.onload = loadMedicines;
+
 </script>
+
 </body>
 </html>
+```

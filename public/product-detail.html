@@ -1,211 +1,938 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chi tiết sản phẩm - Nam Nguyễn Pharma</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
-        :root { --main-purple: #9d50bb; --bg-color: #f8f5ff; }
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg-color); margin: 0; padding-bottom: 50px; }
-        
+        :root {
+            --main-purple: #9d50bb;
+            --bg-color: #f8f5ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg-color);
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
         header {
-            background: white; padding: 10px 5%;
-            display: flex; align-items: center; justify-content: space-between;
+            background: white;
+            padding: 10px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
-        .logo { cursor: pointer; display: flex; align-items: center; text-decoration: none; }
-        .logo img { height: 45px; }
-        .logo span { color: var(--main-purple); font-weight: bold; font-size: 18px; margin-left: 10px; }
 
-        .container { max-width: 1000px; margin: 20px auto; background: white; padding: 20px; border-radius: 15px; display: flex; gap: 30px; }
-        
-        .product-media { flex: 1; position: relative; }
-        .slide-container { position: relative; width: 100%; height: 400px; overflow: hidden; border-radius: 10px; }
-        .slide-img { width: 100%; height: 100%; object-fit: cover; display: none; }
-        .slide-img.active { display: block; }
-        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); color: white; border: none; padding: 10px; cursor: pointer; border-radius: 50%; z-index: 10; }
-        .next { right: 10px; } .prev { left: 10px; }
-        video { width: 100%; margin-top: 15px; border-radius: 10px; background: #000; }
+        .logo {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
 
-        .product-info { flex: 1; }
-        .price { font-size: 28px; color: #e91e63; font-weight: bold; margin: 15px 0; }
-        .btn-buy { background: var(--main-purple); color: white; border: none; padding: 15px 40px; border-radius: 30px; font-weight: bold; cursor: pointer; width: 100%; font-size: 18px; transition: 0.3s; }
-        .btn-buy:hover { background: #8a3eb1; transform: scale(1.02); }
+        .logo img {
+            height: 45px;
+        }
 
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000; }
-        .modal-content { background: white; padding: 30px; border-radius: 15px; width: 400px; position: relative; box-shadow: 0 5px 30px rgba(0,0,0,0.2); }
-        .modal-content input, .modal-content textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; outline: none; }
+        .logo span {
+            color: var(--main-purple);
+            font-weight: bold;
+            font-size: 18px;
+            margin-left: 10px;
+        }
 
-        .reviews { max-width: 1000px; margin: 20px auto; background: white; padding: 20px; border-radius: 15px; }
-        .review-item { display: flex; align-items: flex-start; gap: 15px; margin-top: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
-        .review-avatar { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .product-media {
+            flex: 1;
+            position: relative;
+            min-width: 0;
+        }
+
+        .slide-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f5f5f5;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .slide-img.active {
+            display: block;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        video {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .price {
+            font-size: 28px;
+            color: #e91e63;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .btn-buy {
+            background: var(--main-purple);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .btn-buy:hover {
+            background: #8a3eb1;
+            transform: scale(1.02);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: calc(100% - 40px);
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+            margin: 20px auto;
+        }
+
+        .modal-content input,
+        .modal-content textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .reviews {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .review-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .review-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #f5f5f5;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                margin: 15px;
+            }
+
+            .slide-container {
+                height: 300px;
+            }
+
+            .reviews {
+                margin: 15px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
 <header>
     <a href="index.html" class="logo">
-        <img src="/public/imgs/logo.png" alt="Logo"> <span>NAM NGUYỄN PHARMA</span>
+        <img src="imgs/logo.png" alt="Logo"
+             onerror="this.onerror=null;this.src='https://via.placeholder.com/100x45?text=Logo';">
+        <span>NAM NGUYỄN PHARMA</span>
     </a>
 </header>
 
 <div class="container">
+
     <div class="product-media">
+
         <div class="slide-container" id="slideBox">
-            <button class="nav-btn prev" onclick="changeSlide(-1)">&#10094;</button>
-            <button class="nav-btn next" onclick="changeSlide(1)">&#10095;</button>
+
+            <button class="nav-btn prev" onclick="changeSlide(-1)">
+                &#10094;
+            </button>
+
+            <button class="nav-btn next" onclick="changeSlide(1)">
+                &#10095;
+            </button>
+
         </div>
+
         <div id="videoContainer"></div>
+
     </div>
 
     <div class="product-info">
-        <h1 id="pName" style="color: var(--main-purple);">Đang tải...</h1>
+
+        <h1 id="pName" style="color: var(--main-purple);">
+            Đang tải...
+        </h1>
+
         <hr style="border: 0; border-top: 1px solid #eee;">
+
         <p id="pDesc" style="line-height: 1.6; color: #555;"></p>
+
         <div class="price" id="pPrice">0 VNĐ</div>
-        <button class="btn-buy" onclick="openOrderModal()">MUA NGAY</button>
+
+        <button class="btn-buy" onclick="openOrderModal()">
+            MUA NGAY
+        </button>
+
     </div>
+
 </div>
 
+
+<!-- MODAL ĐẶT HÀNG -->
 <div id="orderModal" class="modal">
+
     <div class="modal-content">
-        <h3 style="color: var(--main-purple); text-align: center;">Thông tin đặt hàng</h3>
+
+        <h3 style="color: var(--main-purple); text-align: center;">
+            Thông tin đặt hàng
+        </h3>
+
         <label>Địa chỉ giao hàng:</label>
-        <input type="text" id="orderAddress" placeholder="Để trống nếu lấy địa chỉ mặc định">
+
+        <input
+            type="text"
+            id="orderAddress"
+            placeholder="Để trống nếu lấy địa chỉ mặc định"
+        >
+
         <label>Số lượng:</label>
-        <input type="number" id="orderQty" value="1" min="1" onchange="calcTotal()">
+
+        <input
+            type="number"
+            id="orderQty"
+            value="1"
+            min="1"
+            onchange="calcTotal()"
+        >
+
         <label>Ghi chú:</label>
-        <textarea id="orderNote" placeholder="Ghi chú cho shipper..."></textarea>
-        <h4 id="orderTotalText" style="text-align: right; font-size: 20px; color: #e91e63;">Tổng tiền: 0 VNĐ</h4>
-        <button class="btn-buy" onclick="confirmOrder()">XÁC NHẬN ĐẶT HÀNG</button>
-        <button onclick="closeOrderModal()" style="width:100%; margin-top:10px; border:none; background:none; cursor:pointer; color:#777;">Đóng</button>
+
+        <textarea
+            id="orderNote"
+            placeholder="Ghi chú cho shipper..."
+        ></textarea>
+
+        <h4
+            id="orderTotalText"
+            style="text-align: right; font-size: 20px; color: #e91e63;"
+        >
+            Tổng tiền: 0 VNĐ
+        </h4>
+
+        <button class="btn-buy" onclick="confirmOrder()">
+            XÁC NHẬN ĐẶT HÀNG
+        </button>
+
+        <button
+            onclick="closeOrderModal()"
+            style="width:100%; margin-top:10px; border:none; background:none; cursor:pointer; color:#777;"
+        >
+            Đóng
+        </button>
+
     </div>
+
 </div>
 
+
+<!-- ĐÁNH GIÁ SẢN PHẨM -->
 <div class="reviews">
-    <h3 style="color: var(--main-purple);"><i class="fa-solid fa-comments"></i> Đánh giá sản phẩm</h3>
-    <textarea id="revContent" style="width:100%; height:80px; padding:10px; border-radius:10px; border:1px solid #ddd;" placeholder="Viết cảm nhận của Nam..."></textarea>
-    <button onclick="postReview()" style="margin-top:10px; padding:10px 25px; background:var(--main-purple); color:white; border:none; border-radius:20px; cursor:pointer;">Đăng đánh giá</button>
-    
+
+    <h3 style="color: var(--main-purple);">
+        <i class="fa-solid fa-comments"></i>
+        Đánh giá sản phẩm
+    </h3>
+
+    <textarea
+        id="revContent"
+        style="width:100%; height:80px; padding:10px; border-radius:10px; border:1px solid #ddd; box-sizing:border-box;"
+        placeholder="Viết cảm nhận của Nam..."
+    ></textarea>
+
+    <button
+        onclick="postReview()"
+        style="margin-top:10px; padding:10px 25px; background:var(--main-purple); color:white; border:none; border-radius:20px; cursor:pointer;"
+    >
+        Đăng đánh giá
+    </button>
+
     <div id="reviewList" style="margin-top: 20px;"></div>
+
 </div>
+
 
 <script>
     const serverURL = "https://api-nam-pharma.onrender.com";
+
     let currentProduct = null;
     let slideIndex = 0;
 
-    window.onload = async () => {
-        const urlParams = new URLSearchParams(window.location.search);
-        const id = urlParams.get('id');
-        if(!id) return location.href = 'index.html';
 
+    // ==========================================
+    // XỬ LÝ ĐƯỜNG DẪN ẢNH
+    // ==========================================
+
+    function getImageUrl(image, fallback = "https://via.placeholder.com/300") {
+
+        if (!image) {
+            return fallback;
+        }
+
+        if (Array.isArray(image)) {
+            image = image[0];
+        }
+
+        if (typeof image !== "string") {
+            return fallback;
+        }
+
+        image = image.trim();
+
+        if (!image) {
+            return fallback;
+        }
+
+        // Nếu dữ liệu là JSON chứa mảng ảnh
         try {
-            const res = await fetch(`${serverURL}/api/products/${id}`);
-            currentProduct = await res.json();
+            const parsed = JSON.parse(image);
 
-            document.getElementById('pName').innerText = currentProduct.name;
-            document.getElementById('pDesc').innerText = currentProduct.description;
-            document.getElementById('pPrice').innerText = Number(currentProduct.price).toLocaleString() + " VNĐ";
+            if (Array.isArray(parsed)) {
+                image = parsed[0];
+            }
+        } catch (e) {
+            // Không phải JSON, tiếp tục xử lý đường dẫn
+        }
 
-            const images = currentProduct.image_urls.split(',');
-            const slideBox = document.getElementById('slideBox');
-            images.forEach((img, index) => {
-                const imgTag = document.createElement('img');
-                imgTag.src = img.startsWith('/uploads') ? serverURL + img : img;
-                imgTag.className = `slide-img ${index === 0 ? 'active' : ''}`;
-                slideBox.appendChild(imgTag);
-            });
+        if (!image || typeof image !== "string") {
+            return fallback;
+        }
 
-            if(currentProduct.video_url) {
-                document.getElementById('videoContainer').innerHTML = `<video controls src="${currentProduct.video_url}"></video>`;
+        image = image.trim();
+
+        if (!image) {
+            return fallback;
+        }
+
+        // URL đầy đủ
+        if (/^https?:\/\//i.test(image)) {
+            return image;
+        }
+
+        // Ảnh dạng data URL
+        if (image.startsWith("data:")) {
+            return image;
+        }
+
+        // Đường dẫn backend:
+        // /api/images/products/1
+        // /api/images/avatars/1
+        // /uploads/...
+        if (image.startsWith("/")) {
+            return serverURL + image;
+        }
+
+        // Đường dẫn tương đối
+        return serverURL + "/" + image;
+    }
+
+
+    // Chuyển image_urls thành danh sách ảnh
+    function getProductImages(imageData) {
+
+        if (!imageData) {
+            return [];
+        }
+
+        // Trường hợp API trả về mảng
+        if (Array.isArray(imageData)) {
+            return imageData.filter(Boolean);
+        }
+
+        if (typeof imageData !== "string") {
+            return [];
+        }
+
+        imageData = imageData.trim();
+
+        if (!imageData) {
+            return [];
+        }
+
+        // Trường hợp chuỗi JSON
+        try {
+            const parsed = JSON.parse(imageData);
+
+            if (Array.isArray(parsed)) {
+                return parsed.filter(Boolean);
             }
 
+            if (typeof parsed === "string") {
+                imageData = parsed;
+            }
+        } catch (e) {
+            // Dữ liệu không phải JSON
+        }
+
+        // Trường hợp nhiều đường dẫn phân cách bằng dấu phẩy
+        return imageData
+            .split(",")
+            .map(item => item.trim())
+            .filter(Boolean);
+    }
+
+
+    // ==========================================
+    // TẢI CHI TIẾT SẢN PHẨM
+    // ==========================================
+
+    window.onload = async () => {
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get("id");
+
+        if (!id) {
+            window.location.href = "index.html";
+            return;
+        }
+
+        try {
+
+            const res = await fetch(`${serverURL}/api/products/${encodeURIComponent(id)}`);
+
+            if (!res.ok) {
+                throw new Error("Không thể tải sản phẩm: " + res.status);
+            }
+
+            currentProduct = await res.json();
+
+            if (!currentProduct || !currentProduct.id) {
+                throw new Error("Dữ liệu sản phẩm không hợp lệ.");
+            }
+
+            document.getElementById("pName").textContent =
+                currentProduct.name || "Sản phẩm";
+
+            document.getElementById("pDesc").textContent =
+                currentProduct.description || "";
+
+            document.getElementById("pPrice").textContent =
+                Number(currentProduct.price || 0).toLocaleString("vi-VN") + " VNĐ";
+
+
+            // TẢI ẢNH SẢN PHẨM
+            const images = getProductImages(currentProduct.image_urls);
+
+            const slideBox = document.getElementById("slideBox");
+
+            // Xóa ảnh cũ nhưng giữ lại nút chuyển ảnh
+            slideBox.querySelectorAll(".slide-img").forEach(img => img.remove());
+
+            slideIndex = 0;
+
+            if (images.length === 0) {
+
+                const imgTag = document.createElement("img");
+
+                imgTag.src = "https://via.placeholder.com/500?text=No+Image";
+
+                imgTag.className = "slide-img active";
+
+                imgTag.alt = "Không có ảnh sản phẩm";
+
+                slideBox.appendChild(imgTag);
+
+            } else {
+
+                images.forEach((image, index) => {
+
+                    const imgTag = document.createElement("img");
+
+                    imgTag.src = getImageUrl(image);
+
+                    imgTag.className =
+                        `slide-img ${index === 0 ? "active" : ""}`;
+
+                    imgTag.alt = currentProduct.name || "Ảnh sản phẩm";
+
+                    imgTag.onerror = function () {
+                        this.onerror = null;
+                        this.src = "https://via.placeholder.com/500?text=Image+Not+Found";
+                    };
+
+                    slideBox.appendChild(imgTag);
+
+                });
+
+            }
+
+
+            // VIDEO SẢN PHẨM
+            if (currentProduct.video_url) {
+
+                const video = document.createElement("video");
+
+                video.controls = true;
+                video.src = currentProduct.video_url;
+
+                document.getElementById("videoContainer").replaceChildren(video);
+
+            }
+
+
+            // TẢI ĐÁNH GIÁ
             loadReviews(id);
-        } catch (error) { console.error("Lỗi:", error); }
+
+        } catch (error) {
+
+            console.error("Lỗi tải sản phẩm:", error);
+
+            document.getElementById("pName").textContent =
+                "Không thể tải sản phẩm";
+
+            document.getElementById("pDesc").textContent =
+                "Vui lòng tải lại trang hoặc thử lại sau.";
+
+        }
+
     };
 
+
+    // ==========================================
+    // TẢI ĐÁNH GIÁ
+    // ==========================================
+
     async function loadReviews(productId) {
-        const res = await fetch(`${serverURL}/api/reviews/${productId}`);
-        const reviews = await res.json();
-        const list = document.getElementById('reviewList');
-        list.innerHTML = reviews.map(rev => `
-            <div class="review-item">
-                <img src="${rev.avatar_url ? (rev.avatar_url.startsWith('http') ? rev.avatar_url : serverURL + rev.avatar_url) : 'https://via.placeholder.com/50'}" class="review-avatar">
-                <div>
-                    <b style="color:var(--main-purple)">${rev.fullname}</b>
-                    <p style="margin:5px 0;">${rev.content}</p>
-                    <small style="color:#999">${new Date(rev.created_at).toLocaleString()}</small>
-                </div>
-            </div>
-        `).join('');
+
+        const list = document.getElementById("reviewList");
+
+        try {
+
+            const res = await fetch(`${serverURL}/api/reviews/${encodeURIComponent(productId)}`);
+
+            if (!res.ok) {
+                throw new Error("Không thể tải đánh giá.");
+            }
+
+            const reviews = await res.json();
+
+            list.innerHTML = "";
+
+            if (!Array.isArray(reviews) || reviews.length === 0) {
+
+                list.textContent = "Chưa có đánh giá nào.";
+
+                return;
+            }
+
+            reviews.forEach(rev => {
+
+                const item = document.createElement("div");
+                item.className = "review-item";
+
+                const avatar = document.createElement("img");
+
+                avatar.className = "review-avatar";
+
+                avatar.src = getImageUrl(
+                    rev.avatar_url,
+                    "https://via.placeholder.com/50"
+                );
+
+                avatar.alt = "Ảnh đại diện";
+
+                avatar.onerror = function () {
+                    this.onerror = null;
+                    this.src = "https://via.placeholder.com/50";
+                };
+
+
+                const contentBox = document.createElement("div");
+
+                const fullname = document.createElement("b");
+
+                fullname.style.color = "var(--main-purple)";
+                fullname.textContent = rev.fullname || "Khách hàng";
+
+
+                const content = document.createElement("p");
+
+                content.style.margin = "5px 0";
+                content.textContent = rev.content || "";
+
+
+                const date = document.createElement("small");
+
+                date.style.color = "#999";
+
+                const createdAt = rev.created_at
+                    ? new Date(rev.created_at)
+                    : null;
+
+                date.textContent =
+                    createdAt && !isNaN(createdAt.getTime())
+                        ? createdAt.toLocaleString("vi-VN")
+                        : "";
+
+
+                contentBox.appendChild(fullname);
+                contentBox.appendChild(content);
+                contentBox.appendChild(date);
+
+                item.appendChild(avatar);
+                item.appendChild(contentBox);
+
+                list.appendChild(item);
+
+            });
+
+        } catch (error) {
+
+            console.error("Lỗi tải đánh giá:", error);
+
+            list.textContent = "Không thể tải đánh giá.";
+
+        }
+
     }
+
+
+    // ==========================================
+    // ĐẶT HÀNG
+    // ==========================================
 
     function openOrderModal() {
-        if(!localStorage.getItem('user')) return alert("Nam ơi, đăng nhập đã nhé!");
-        document.getElementById('orderModal').style.display = 'flex';
+
+        if (!localStorage.getItem("user")) {
+            alert("Nam ơi, đăng nhập đã nhé!");
+            return;
+        }
+
+        if (!currentProduct) {
+            alert("Sản phẩm chưa tải xong!");
+            return;
+        }
+
+        document.getElementById("orderModal").style.display = "flex";
+
         calcTotal();
+
     }
 
-    function closeOrderModal() { document.getElementById('orderModal').style.display = 'none'; }
+
+    function closeOrderModal() {
+
+        document.getElementById("orderModal").style.display = "none";
+
+    }
+
 
     function calcTotal() {
-        const qty = document.getElementById('orderQty').value;
-        document.getElementById('orderTotalText').innerText = `Tổng tiền: ${(qty * currentProduct.price).toLocaleString()} VNĐ`;
+
+        if (!currentProduct) return;
+
+        let qty = Number(document.getElementById("orderQty").value);
+
+        if (!Number.isFinite(qty) || qty < 1) {
+            qty = 1;
+            document.getElementById("orderQty").value = 1;
+        }
+
+        const total = qty * Number(currentProduct.price || 0);
+
+        document.getElementById("orderTotalText").textContent =
+            `Tổng tiền: ${total.toLocaleString("vi-VN")} VNĐ`;
+
     }
 
-    // --- HÀM XÁC NHẬN ĐẶT HÀNG THẬT ---
+
+    // ==========================================
+    // XÁC NHẬN ĐẶT HÀNG
+    // ==========================================
+
     async function confirmOrder() {
-        const user = JSON.parse(localStorage.getItem('user'));
-        const qty = document.getElementById('orderQty').value;
-        const address = document.getElementById('orderAddress').value || user.address || "Địa chỉ mặc định";
 
-        const orderData = {
-            userId: user.id,
-            productId: currentProduct.id,
-            quantity: qty,
-            address: address,
-            note: document.getElementById('orderNote').value,
-            totalPrice: qty * currentProduct.price
-        };
+        try {
 
-        const res = await fetch(`${serverURL}/api/orders`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(orderData)
-        });
+            const user = JSON.parse(localStorage.getItem("user"));
 
-        if(res.ok) {
-            alert("√ Đơn hàng đã được đặt thành công , hãy chú ý đến điện thoại và chuẩn bị sẵn tiền mặt");
-            closeOrderModal();
+            if (!user || !user.id) {
+                alert("Vui lòng đăng nhập lại!");
+                return;
+            }
+
+            if (!currentProduct) {
+                alert("Không tìm thấy sản phẩm!");
+                return;
+            }
+
+            const qty = Number(document.getElementById("orderQty").value);
+
+            if (!Number.isInteger(qty) || qty < 1) {
+                alert("Số lượng không hợp lệ!");
+                return;
+            }
+
+            const address =
+                document.getElementById("orderAddress").value ||
+                user.address ||
+                "Địa chỉ mặc định";
+
+
+            const orderData = {
+
+                userId: user.id,
+
+                productId: currentProduct.id,
+
+                quantity: qty,
+
+                address: address,
+
+                note: document.getElementById("orderNote").value,
+
+                totalPrice: qty * Number(currentProduct.price)
+
+            };
+
+
+            const res = await fetch(`${serverURL}/api/orders`, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(orderData)
+
+            });
+
+
+            const result = await res.json().catch(() => ({}));
+
+
+            if (res.ok) {
+
+                alert("√ Đơn hàng đã được đặt thành công, hãy chú ý đến điện thoại và chuẩn bị sẵn tiền mặt.");
+
+                closeOrderModal();
+
+            } else {
+
+                alert(result.error || "Không thể đặt hàng. Vui lòng thử lại.");
+
+            }
+
+        } catch (error) {
+
+            console.error("Lỗi đặt hàng:", error);
+
+            alert("Không thể kết nối đến server!");
+
         }
+
     }
 
-    // --- HÀM ĐĂNG ĐÁNH GIÁ THẬT ---
+
+    // ==========================================
+    // ĐĂNG ĐÁNH GIÁ
+    // ==========================================
+
     async function postReview() {
-        const user = JSON.parse(localStorage.getItem('user'));
-        const content = document.getElementById('revContent').value.trim();
-        if(!user || !content) return alert("Kiểm tra lại nội dung nhé!");
 
-        const res = await fetch(`${serverURL}/api/reviews`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ productId: currentProduct.id, userId: user.id, content: content })
-        });
+        try {
 
-        if(res.ok) {
-            document.getElementById('revContent').value = "";
-            loadReviews(currentProduct.id);
+            const user = JSON.parse(localStorage.getItem("user"));
+
+            const content = document.getElementById("revContent").value.trim();
+
+            if (!user || !user.id) {
+                alert("Vui lòng đăng nhập để đánh giá!");
+                return;
+            }
+
+            if (!currentProduct) {
+                alert("Sản phẩm chưa tải xong!");
+                return;
+            }
+
+            if (!content) {
+                alert("Vui lòng nhập nội dung đánh giá!");
+                return;
+            }
+
+
+            const res = await fetch(`${serverURL}/api/reviews`, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    productId: currentProduct.id,
+                    userId: user.id,
+                    content: content
+                })
+
+            });
+
+
+            const result = await res.json().catch(() => ({}));
+
+
+            if (res.ok) {
+
+                document.getElementById("revContent").value = "";
+
+                alert("Đăng đánh giá thành công!");
+
+                loadReviews(currentProduct.id);
+
+            } else {
+
+                alert(result.error || "Không thể đăng đánh giá!");
+
+            }
+
+        } catch (error) {
+
+            console.error("Lỗi đăng đánh giá:", error);
+
+            alert("Không thể kết nối đến server!");
+
         }
+
     }
+
+
+    // ==========================================
+    // CHUYỂN ẢNH
+    // ==========================================
 
     function changeSlide(n) {
-        const imgs = document.querySelectorAll('.slide-img');
-        if(imgs.length <= 1) return;
-        imgs[slideIndex].classList.remove('active');
+
+        const imgs = document.querySelectorAll(".slide-img");
+
+        if (imgs.length <= 1) return;
+
+        imgs[slideIndex].classList.remove("active");
+
         slideIndex = (slideIndex + n + imgs.length) % imgs.length;
-        imgs[slideIndex].classList.add('active');
+
+        imgs[slideIndex].classList.add("active");
+
     }
+
+
+    // Đóng modal khi nhấn bên ngoài
+    window.addEventListener("click", function (event) {
+
+        const modal = document.getElementById("orderModal");
+
+        if (event.target === modal) {
+            closeOrderModal();
+        }
+
+    });
+
 </script>
+
 </body>
 </html>
+```

@@ -1,100 +1,484 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng ký - Cửa hàng thuốc Nam Nguyễn</title>
+
     <style>
-        :root { --main-purple: #9d50bb; --light-purple: #e0c3fc; }
-        body { background: linear-gradient(to right, var(--main-purple), var(--light-purple)); font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; padding: 20px; }
-        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 100%; max-width: 450px; }
-        h2 { color: var(--main-purple); text-align: center; margin-bottom: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; color: #555; font-weight: bold; }
-        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background: var(--main-purple); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin-top: 10px; transition: 0.3s; }
-        button:hover { background: #6e308a; }
-        .link { text-align: center; margin-top: 15px; font-size: 14px; }
-        .link a { color: var(--main-purple); text-decoration: none; font-weight: bold; }
-        hr { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h2>Đăng Ký Tài Khoản</h2>
-        <form id="registerForm">
-            <div class="form-group"><label>Họ và Tên</label><input type="text" id="fullname" required></div>
-            <div class="form-group"><label>Tên tài khoản</label><input type="text" id="username" required></div>
-            <div class="form-group"><label>Email</label><input type="email" id="email" required></div>
-            <div class="form-group"><label>Địa chỉ giao hàng</label><input type="text" id="address" required></div>
-            
-            <div class="form-group">
-                <label>Ảnh đại diện</label>
-                <input type="file" id="avatar" accept="image/*">
-            </div>
-
-            <div class="form-group"><label>Mật khẩu</label><input type="password" id="password" required></div>
-            <div class="form-group"><label>Xác nhận mật khẩu</label><input type="password" id="confirmPassword" required></div>
-            
-            <hr>
-            <p style="font-size: 12px; color: #888;">* Thông tin bảo mật để sửa tài khoản sau này</p>
-            <div class="form-group">
-                <label>Câu hỏi bảo mật</label>
-                <input type="text" id="security_question" placeholder="Ví dụ: Tên con vật đầu tiên của bạn?" required>
-            </div>
-            <div class="form-group">
-                <label>Câu trả lời</label>
-                <input type="text" id="security_answer" required>
-            </div>
-            <button type="submit">Đăng Ký</button>
-        </form>
-        <div class="link">Đã có tài khoản? <a href="login.html" target="_self">Đăng nhập ngay</a></div>
-    </div>
-
- <script>
-    document.getElementById('registerForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const password = document.getElementById('password').value;
-        const confirm = document.getElementById('confirmPassword').value;
-
-        if(password !== confirm) {
-            return alert("Mật khẩu xác nhận không khớp!");
+        :root {
+            --main-purple: #9d50bb;
+            --light-purple: #e0c3fc;
         }
 
-        const formData = new FormData();
-        formData.append('fullname', document.getElementById('fullname').value);
-        formData.append('username', document.getElementById('username').value);
-        formData.append('email', document.getElementById('email').value);
-        formData.append('address', document.getElementById('address').value);
-        formData.append('password', password);
-        formData.append('security_question', document.getElementById('security_question').value);
-        formData.append('security_answer', document.getElementById('security_answer').value);
-        
-        const avatarFile = document.getElementById('avatar').files[0];
-        if (avatarFile) {
-            formData.append('avatar', avatarFile);
+        body {
+            background: linear-gradient(to right, var(--main-purple), var(--light-purple));
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            height: fit-content;
+        }
+
+        h2 {
+            color: var(--main-purple);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--main-purple);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: var(--main-purple);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #6e308a;
+        }
+
+        button:disabled {
+            background: #b99ac7;
+            cursor: not-allowed;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: var(--main-purple);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+        }
+
+        #avatarPreview {
+            display: none;
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-top: 10px;
+            border: 2px solid var(--light-purple);
+        }
+
+        #message {
+            display: none;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        #message.error {
+            display: block;
+            background: #ffe5e5;
+            color: #c62828;
+        }
+
+        #message.success {
+            display: block;
+            background: #e5f7e9;
+            color: #267a39;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Đăng Ký Tài Khoản</h2>
+
+    <div id="message"></div>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="fullname">Họ và Tên</label>
+            <input type="text" id="fullname" name="fullname" required>
+        </div>
+
+        <div class="form-group">
+            <label for="username">Tên tài khoản</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Địa chỉ giao hàng</label>
+            <input type="text" id="address" name="address" required>
+        </div>
+
+        <div class="form-group">
+            <label for="avatar">Ảnh đại diện</label>
+            <input
+                type="file"
+                id="avatar"
+                name="avatar"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+            >
+
+            <p class="hint">Ảnh tối đa 5 MB. Có thể bỏ qua nếu chưa muốn chọn ảnh.</p>
+
+            <img id="avatarPreview" alt="Ảnh đại diện xem trước">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Xác nhận mật khẩu</label>
+            <input type="password" id="confirmPassword" required>
+        </div>
+
+        <hr>
+
+        <p style="font-size: 12px; color: #888;">
+            * Thông tin bảo mật để sửa tài khoản sau này
+        </p>
+
+        <div class="form-group">
+            <label for="security_question">Câu hỏi bảo mật</label>
+            <input
+                type="text"
+                id="security_question"
+                name="security_question"
+                placeholder="Ví dụ: Tên con vật đầu tiên của bạn?"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="security_answer">Câu trả lời</label>
+            <input
+                type="text"
+                id="security_answer"
+                name="security_answer"
+                required
+            >
+        </div>
+
+        <button type="submit" id="registerButton">
+            Đăng Ký
+        </button>
+
+    </form>
+
+    <div class="link">
+        Đã có tài khoản?
+        <a href="login.html" target="_self">Đăng nhập ngay</a>
+    </div>
+
+</div>
+
+<script>
+    // ========================================
+    // CẤU HÌNH SERVER
+    // ========================================
+
+    const SERVER_URL = 'https://api-nam-pharma.onrender.com';
+
+    const registerForm = document.getElementById('registerForm');
+    const registerButton = document.getElementById('registerButton');
+    const avatarInput = document.getElementById('avatar');
+    const avatarPreview = document.getElementById('avatarPreview');
+    const messageBox = document.getElementById('message');
+
+    const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+    const ALLOWED_IMAGE_TYPES = [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/gif'
+    ];
+
+    // ========================================
+    // HIỂN THỊ THÔNG BÁO
+    // ========================================
+
+    function showMessage(message, type) {
+        messageBox.textContent = message;
+        messageBox.className = type;
+        messageBox.style.display = 'block';
+    }
+
+    function hideMessage() {
+        messageBox.textContent = '';
+        messageBox.className = '';
+        messageBox.style.display = 'none';
+    }
+
+    // ========================================
+    // XEM TRƯỚC AVATAR
+    // ========================================
+
+    let previewUrl = null;
+
+    avatarInput.addEventListener('change', function () {
+
+        const file = this.files[0];
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        avatarPreview.style.display = 'none';
+        avatarPreview.removeAttribute('src');
+
+        if (!file) {
+            return;
+        }
+
+        if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+            this.value = '';
+            showMessage('Ảnh phải có định dạng JPG, PNG, WEBP hoặc GIF.', 'error');
+            return;
+        }
+
+        if (file.size > MAX_IMAGE_SIZE) {
+            this.value = '';
+            showMessage('Ảnh đại diện không được vượt quá 5 MB.', 'error');
+            return;
+        }
+
+        previewUrl = URL.createObjectURL(file);
+
+        avatarPreview.src = previewUrl;
+        avatarPreview.style.display = 'block';
+
+        hideMessage();
+    });
+
+    // ========================================
+    // ĐỌC RESPONSE AN TOÀN
+    // ========================================
+
+    async function readResponse(response) {
+
+        const text = await response.text();
+
+        if (!text) {
+            return {};
         }
 
         try {
-            const response = await fetch('https://api-nam-pharma.onrender.com/api/register', {
-                method: 'POST',
-                body: formData
-            });
-
-            const result = await response.json();
-            
-            if(response.ok) {
-                alert("Đăng ký thành công!");
-                // Lệnh này luôn chuyển trang ngay tại tab hiện tại
-                window.location.assign('login.html'); 
-            } else {
-                alert("Lỗi: " + (result.error || "Không xác định"));
-            }
+            return JSON.parse(text);
         } catch (error) {
-            console.error("Lỗi kết nối:", error);
-            alert("Không thể kết nối đến Server!");
+            return {
+                error: text || 'Server trả về dữ liệu không hợp lệ.'
+            };
+        }
+    }
+
+    // ========================================
+    // XỬ LÝ ĐĂNG KÝ
+    // ========================================
+
+    registerForm.addEventListener('submit', async function (e) {
+
+        e.preventDefault();
+
+        hideMessage();
+
+        const fullname = document.getElementById('fullname').value.trim();
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const address = document.getElementById('address').value.trim();
+
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        const securityQuestion = document.getElementById('security_question').value.trim();
+        const securityAnswer = document.getElementById('security_answer').value.trim();
+
+        const avatarFile = avatarInput.files[0];
+
+        // Kiểm tra các trường bắt buộc.
+
+        if (!fullname || !username || !email || !address ||
+            !password || !securityQuestion || !securityAnswer) {
+
+            showMessage('Vui lòng nhập đầy đủ thông tin.', 'error');
+            return;
+        }
+
+        // Kiểm tra mật khẩu.
+
+        if (password !== confirmPassword) {
+            showMessage('Mật khẩu xác nhận không khớp!', 'error');
+            return;
+        }
+
+        if (!password.trim()) {
+            showMessage('Mật khẩu không được để trống.', 'error');
+            return;
+        }
+
+        // Kiểm tra ảnh.
+
+        if (avatarFile) {
+
+            if (!ALLOWED_IMAGE_TYPES.includes(avatarFile.type)) {
+                showMessage('Ảnh phải có định dạng JPG, PNG, WEBP hoặc GIF.', 'error');
+                return;
+            }
+
+            if (avatarFile.size > MAX_IMAGE_SIZE) {
+                showMessage('Ảnh đại diện không được vượt quá 5 MB.', 'error');
+                return;
+            }
+        }
+
+        // Ngăn gửi nhiều request cùng lúc.
+
+        registerButton.disabled = true;
+        registerButton.textContent = 'Đang đăng ký...';
+
+        try {
+
+            const formData = new FormData();
+
+            formData.append('fullname', fullname);
+            formData.append('username', username);
+            formData.append('email', email);
+            formData.append('address', address);
+            formData.append('password', password);
+            formData.append('security_question', securityQuestion);
+            formData.append('security_answer', securityAnswer);
+
+            // Chỉ gửi avatar khi người dùng đã chọn ảnh.
+            // Tên field phải trùng upload.single('avatar') trong server.js.
+
+            if (avatarFile) {
+                formData.append('avatar', avatarFile);
+            }
+
+            const response = await fetch(
+                SERVER_URL + '/api/register',
+                {
+                    method: 'POST',
+                    body: formData
+                }
+            );
+
+            const result = await readResponse(response);
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error ||
+                    result.message ||
+                    `Đăng ký thất bại (HTTP ${response.status})`
+                );
+            }
+
+            if (result.success !== true) {
+                throw new Error(
+                    result.error ||
+                    result.message ||
+                    'Server chưa xác nhận đăng ký thành công.'
+                );
+            }
+
+            showMessage('Đăng ký thành công! Đang chuyển đến trang đăng nhập...', 'success');
+
+            registerForm.reset();
+
+            avatarPreview.style.display = 'none';
+            avatarPreview.removeAttribute('src');
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            setTimeout(function () {
+                window.location.assign('login.html');
+            }, 1200);
+
+        } catch (error) {
+
+            console.error('LỖI ĐĂNG KÝ:', error);
+
+            showMessage(
+                error.message || 'Không thể kết nối đến Server!',
+                'error'
+            );
+
+        } finally {
+
+            registerButton.disabled = false;
+            registerButton.textContent = 'Đăng Ký';
         }
     });
 </script>
+
 </body>
 </html>
+```

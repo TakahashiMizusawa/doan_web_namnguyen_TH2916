@@ -148,9 +148,27 @@
             window.location.assign('login.html');
         } else {
             // Ảnh đại diện
-            let avatarPath = user.avatar_url || 'https://via.placeholder.com/150';
-            if (avatarPath.startsWith('/uploads')) avatarPath = serverURL + avatarPath;
-            document.getElementById('largeAvatar').src = avatarPath;
+            // Lấy avatar mới nhất từ dữ liệu tài khoản
+let avatarPath = user.avatar_url || user.avatar || 'https://via.placeholder.com/150';
+
+// Chuyển đường dẫn API về đúng backend Render
+if (avatarPath.startsWith('/')) {
+    avatarPath = serverURL + avatarPath;
+}
+
+// Chống trình duyệt sử dụng ảnh cũ trong cache
+if (avatarPath.startsWith(serverURL)) {
+    avatarPath += (avatarPath.includes('?') ? '&' : '?') + 'v=' + Date.now();
+}
+
+const avatar = document.getElementById('largeAvatar');
+
+avatar.onerror = function () {
+    this.onerror = null;
+    this.src = 'https://via.placeholder.com/150';
+};
+
+avatar.src = avatarPath;
 
             // Thông tin chữ
             document.getElementById('dispFullname').innerText = user.fullname;

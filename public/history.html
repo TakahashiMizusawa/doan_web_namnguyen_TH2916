@@ -1,93 +1,754 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lịch sử mua hàng - Nam Nguyễn Pharma</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
-        :root { --main-purple: #9d50bb; --bg-color: #f8f5ff; }
-        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg-color); margin: 0; padding: 20px; }
-        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        h2 { color: var(--main-purple); text-align: center; margin-bottom: 30px; }
+        :root {
+            --main-purple: #9d50bb;
+            --bg-color: #f8f5ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--main-purple);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
         .order-card {
-            display: flex; align-items: center; padding: 15px;
-            border-bottom: 1px solid #eee; transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: 0.3s;
         }
-        .order-card:hover { background: #fdfbff; }
-        .order-card img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-right: 20px; }
-        .order-info { flex: 1; }
-        .order-name { font-weight: bold; font-size: 18px; color: #333; }
-        .order-meta { font-size: 14px; color: #666; margin-top: 5px; }
-        .order-price { color: var(--main-purple); font-weight: bold; font-size: 16px; }
-        .status { color: #27ae60; font-weight: bold; font-size: 13px; }
+
+        .order-card:hover {
+            background: #fdfbff;
+        }
+
+        .order-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+            background: #f5f5f5;
+        }
+
+        .order-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .order-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+            overflow-wrap: anywhere;
+        }
+
+        .order-meta {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .order-price {
+            color: var(--main-purple);
+            font-weight: bold;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 7px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eafaf1;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .status.pending {
+            color: #d68910;
+            background: #fef5e7;
+        }
+
+        .status.cancelled {
+            color: #c0392b;
+            background: #fdecea;
+        }
+
+        .status.shipping {
+            color: #2874a6;
+            background: #eaf2f8;
+        }
+
+        .status.completed {
+            color: #27ae60;
+            background: #eafaf1;
+        }
+
+        .order-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
         .btn-back {
-            display: inline-block; margin-bottom: 20px; text-decoration: none;
-            color: var(--main-purple); font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: var(--main-purple);
+            font-weight: bold;
         }
-        .empty-msg { text-align: center; padding: 50px; color: #999; }
+
+        .btn-back:hover {
+            color: #71368a;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+
+        .empty-msg i {
+            display: block;
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #d5c0e0;
+        }
+
+        .loading-msg,
+        .error-msg {
+            text-align: center;
+            padding: 35px 15px;
+            color: #777;
+        }
+
+        .loading-msg i {
+            color: var(--main-purple);
+            margin-right: 8px;
+        }
+
+        .error-msg {
+            color: #c0392b;
+        }
+
+        .retry-btn {
+            display: block;
+            margin: 15px auto 0;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: var(--main-purple);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .retry-btn:hover {
+            background: #8a3eb1;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 18px 12px;
+            }
+
+            h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .order-card {
+                gap: 12px;
+                padding: 13px 5px;
+                align-items: flex-start;
+            }
+
+            .order-card img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .order-name {
+                font-size: 15px;
+            }
+
+            .order-meta {
+                font-size: 12px;
+            }
+
+            .order-price {
+                font-size: 14px;
+            }
+
+            .order-right {
+                max-width: 100px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .order-card {
+                flex-wrap: wrap;
+            }
+
+            .order-right {
+                width: 100%;
+                max-width: none;
+                text-align: left;
+                padding-left: 77px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Quay lại trang chủ</a>
-    <h2><i class="fas fa-shopping-bag"></i> Lịch sử mua hàng của bạn</h2>
-    
+
+    <a href="index.html" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+    </a>
+
+    <h2>
+        <i class="fas fa-shopping-bag"></i>
+        Lịch sử mua hàng của bạn
+    </h2>
+
     <div id="orderList">
+        <div class="loading-msg">
+            <i class="fas fa-spinner fa-spin"></i>
+            Đang tải lịch sử mua hàng...
         </div>
+    </div>
+
 </div>
 
 <script>
-    const user = JSON.parse(localStorage.getItem('user'));
+    // ==========================================
+    // CẤU HÌNH
+    // ==========================================
+
     const serverURL = "https://api-nam-pharma.onrender.com";
 
-    if (!user) {
-        window.location.assign('login.html');
-    }
+    const DEFAULT_IMAGE = "https://via.placeholder.com/80";
 
-    async function loadHistory() {
+    let currentUser = null;
+
+    const orderContainer = document.getElementById("orderList");
+
+
+    // ==========================================
+    // KIỂM TRA TÀI KHOẢN
+    // ==========================================
+
+    function getCurrentUser() {
         try {
-            const response = await fetch(`${serverURL}/api/orders/${user.id}`);
-            const orders = await response.json();
-            const container = document.getElementById('orderList');
+            const storedUser = localStorage.getItem("user");
 
-            if (orders.length === 0) {
-                container.innerHTML = `<div class="empty-msg">Bạn chưa mua sản phẩm nào.</div>`;
-                return;
+            if (!storedUser) {
+                return null;
             }
 
-            container.innerHTML = orders.map(order => {
-                const date = new Date(order.created_at).toLocaleString('vi-VN');
-                // Xử lý ảnh sản phẩm
-                let img = order.image_urls;
-                if (!img.startsWith('http')) {
-                    img = img.startsWith('/') ? serverURL + img : serverURL + '/' + img;
-                }
+            const parsedUser = JSON.parse(storedUser);
 
-                return `
-                    <div class="order-card">
-                        <img src="${img}" onerror="this.src='https://via.placeholder.com/80'">
-                        <div class="order-info">
-                            <div class="order-name">${order.product_name}</div>
-                            <div class="order-meta">Ngày mua: ${date}</div>
-                            <div class="order-meta">Số lượng: ${order.quantity} | Địa chỉ: ${order.address}</div>
-                            <div class="order-meta">Ghi chú: ${order.note || 'Không có'}</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div class="order-price">${Number(order.total_price).toLocaleString()} đ</div>
-                            <div class="status">Đã xác nhận</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            if (!parsedUser || !parsedUser.id) {
+                return null;
+            }
+
+            return parsedUser;
+
         } catch (error) {
-            console.error("Lỗi:", error);
+            console.error("Lỗi đọc thông tin tài khoản:", error);
+            return null;
         }
     }
 
-    loadHistory();
+
+    // ==========================================
+    // XỬ LÝ ĐƯỜNG DẪN ẢNH SẢN PHẨM
+    // ==========================================
+
+    function getProductImageUrl(imagePath) {
+
+        if (!imagePath) {
+            return DEFAULT_IMAGE;
+        }
+
+        // Nếu dữ liệu ảnh là mảng
+        if (Array.isArray(imagePath)) {
+            imagePath = imagePath[0];
+        }
+
+        if (typeof imagePath !== "string") {
+            return DEFAULT_IMAGE;
+        }
+
+        imagePath = imagePath.trim();
+
+        if (!imagePath) {
+            return DEFAULT_IMAGE;
+        }
+
+        // Nếu là chuỗi JSON chứa mảng ảnh
+        if (imagePath.startsWith("[")) {
+            try {
+                const images = JSON.parse(imagePath);
+
+                if (Array.isArray(images) && images.length > 0) {
+                    return getProductImageUrl(images[0]);
+                }
+            } catch (error) {
+                console.warn("Không thể đọc dữ liệu ảnh JSON:", error);
+            }
+        }
+
+        // URL đầy đủ
+        if (/^https?:\/\//i.test(imagePath)) {
+            return imagePath;
+        }
+
+        // Đường dẫn tương đối từ backend
+        if (imagePath.startsWith("/")) {
+            return serverURL + imagePath;
+        }
+
+        return serverURL + "/" + imagePath;
+    }
+
+
+    // ==========================================
+    // XỬ LÝ NGÀY THÁNG
+    // ==========================================
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "Không xác định";
+        }
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Không xác định";
+        }
+
+        return date.toLocaleString("vi-VN", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+
+    // ==========================================
+    // ĐỊNH DẠNG TIỀN
+    // ==========================================
+
+    function formatPrice(price) {
+
+        const number = Number(price);
+
+        if (!Number.isFinite(number)) {
+            return "0 đ";
+        }
+
+        return number.toLocaleString("vi-VN") + " đ";
+    }
+
+
+    // ==========================================
+    // XỬ LÝ TRẠNG THÁI ĐƠN HÀNG
+    // ==========================================
+
+    function getOrderStatus(order) {
+
+        const rawStatus =
+            order.status ??
+            order.order_status ??
+            order.delivery_status ??
+            "";
+
+        if (!rawStatus) {
+            return {
+                label: "Đã đặt hàng",
+                className: ""
+            };
+        }
+
+        const status = String(rawStatus).trim().toLowerCase();
+
+        const statusMap = {
+            "pending": {
+                label: "Chờ xác nhận",
+                className: "pending"
+            },
+            "processing": {
+                label: "Đang xử lý",
+                className: "pending"
+            },
+            "confirmed": {
+                label: "Đã xác nhận",
+                className: ""
+            },
+            "shipping": {
+                label: "Đang giao hàng",
+                className: "shipping"
+            },
+            "shipped": {
+                label: "Đang giao hàng",
+                className: "shipping"
+            },
+            "delivered": {
+                label: "Đã giao hàng",
+                className: "completed"
+            },
+            "completed": {
+                label: "Hoàn thành",
+                className: "completed"
+            },
+            "cancelled": {
+                label: "Đã hủy",
+                className: "cancelled"
+            },
+            "canceled": {
+                label: "Đã hủy",
+                className: "cancelled"
+            }
+        };
+
+        return statusMap[status] || {
+            label: String(rawStatus),
+            className: ""
+        };
+    }
+
+
+    // ==========================================
+    // HIỂN THỊ THÔNG BÁO
+    // ==========================================
+
+    function showMessage(message, type = "empty") {
+
+        orderContainer.replaceChildren();
+
+        const wrapper = document.createElement("div");
+
+        wrapper.className =
+            type === "error" ? "error-msg" :
+            type === "loading" ? "loading-msg" :
+            "empty-msg";
+
+        if (type === "loading") {
+
+            const icon = document.createElement("i");
+            icon.className = "fas fa-spinner fa-spin";
+
+            wrapper.appendChild(icon);
+            wrapper.appendChild(document.createTextNode(" " + message));
+
+        } else if (type === "error") {
+
+            const icon = document.createElement("i");
+            icon.className = "fas fa-exclamation-circle";
+
+            wrapper.appendChild(icon);
+            wrapper.appendChild(document.createTextNode(" " + message));
+
+            const retryButton = document.createElement("button");
+            retryButton.className = "retry-btn";
+            retryButton.textContent = "Thử lại";
+            retryButton.onclick = loadHistory;
+
+            wrapper.appendChild(retryButton);
+
+        } else {
+
+            const icon = document.createElement("i");
+            icon.className = "fas fa-shopping-bag";
+
+            wrapper.appendChild(icon);
+            wrapper.appendChild(document.createTextNode(message));
+        }
+
+        orderContainer.appendChild(wrapper);
+    }
+
+
+    // ==========================================
+    // TẠO THÀNH PHẦN ĐƠN HÀNG AN TOÀN
+    // ==========================================
+
+    function createTextElement(tag, className, value) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        element.textContent =
+            value === null || value === undefined
+                ? ""
+                : String(value);
+
+        return element;
+    }
+
+
+    function createOrderCard(order) {
+
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        // Ảnh sản phẩm
+        const image = document.createElement("img");
+
+        image.src = getProductImageUrl(
+            order.image_urls || order.image_url || order.product_image
+        );
+
+        image.alt = order.product_name || "Sản phẩm";
+
+        image.onerror = function () {
+            this.onerror = null;
+            this.src = DEFAULT_IMAGE;
+        };
+
+        // Thông tin sản phẩm
+        const info = document.createElement("div");
+        info.className = "order-info";
+
+        const productName =
+            order.product_name ||
+            order.name ||
+            "Sản phẩm không xác định";
+
+        info.appendChild(
+            createTextElement("div", "order-name", productName)
+        );
+
+        info.appendChild(
+            createTextElement(
+                "div",
+                "order-meta",
+                "Ngày mua: " + formatDate(order.created_at || order.order_date)
+            )
+        );
+
+        info.appendChild(
+            createTextElement(
+                "div",
+                "order-meta",
+                "Số lượng: " + (order.quantity ?? 0) +
+                " | Địa chỉ: " + (order.address || "Không có")
+            )
+        );
+
+        info.appendChild(
+            createTextElement(
+                "div",
+                "order-meta",
+                "Ghi chú: " + (order.note || "Không có")
+            )
+        );
+
+        // Giá và trạng thái
+        const right = document.createElement("div");
+        right.className = "order-right";
+
+        const price = createTextElement(
+            "div",
+            "order-price",
+            formatPrice(order.total_price)
+        );
+
+        const statusData = getOrderStatus(order);
+
+        const status = createTextElement(
+            "div",
+            "status " + statusData.className,
+            statusData.label
+        );
+
+        right.appendChild(price);
+        right.appendChild(status);
+
+        card.appendChild(image);
+        card.appendChild(info);
+        card.appendChild(right);
+
+        return card;
+    }
+
+
+    // ==========================================
+    // TẢI LỊCH SỬ MUA HÀNG
+    // ==========================================
+
+    async function loadHistory() {
+
+        if (!currentUser || !currentUser.id) {
+            window.location.assign("login.html");
+            return;
+        }
+
+        showMessage("Đang tải lịch sử mua hàng...", "loading");
+
+        try {
+
+            const response = await fetch(
+                `${serverURL}/api/orders/${encodeURIComponent(currentUser.id)}`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+            const responseText = await response.text();
+
+            let result;
+
+            try {
+                result = JSON.parse(responseText);
+            } catch (error) {
+                console.error("Response API không phải JSON:", responseText);
+
+                throw new Error(
+                    response.status >= 500
+                        ? "Server đang gặp sự cố. Vui lòng thử lại sau!"
+                        : "Dữ liệu trả về từ server không hợp lệ!"
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message ||
+                    result.error ||
+                    "Không thể tải lịch sử mua hàng!"
+                );
+            }
+
+            // Hỗ trợ API trả về mảng trực tiếp hoặc object chứa danh sách
+            const orders = Array.isArray(result)
+                ? result
+                : Array.isArray(result.orders)
+                    ? result.orders
+                    : Array.isArray(result.data)
+                        ? result.data
+                        : null;
+
+            if (!orders) {
+                throw new Error("Cấu trúc dữ liệu đơn hàng không hợp lệ!");
+            }
+
+            if (orders.length === 0) {
+                showMessage("Bạn chưa mua sản phẩm nào.");
+                return;
+            }
+
+            // Sắp xếp đơn hàng mới nhất lên trước
+            orders.sort((a, b) => {
+                const dateA = new Date(a.created_at || a.order_date || 0).getTime();
+                const dateB = new Date(b.created_at || b.order_date || 0).getTime();
+
+                return dateB - dateA;
+            });
+
+            orderContainer.replaceChildren();
+
+            orders.forEach(order => {
+
+                if (!order || typeof order !== "object") {
+                    return;
+                }
+
+                const card = createOrderCard(order);
+
+                orderContainer.appendChild(card);
+            });
+
+            if (orderContainer.children.length === 0) {
+                showMessage("Bạn chưa mua sản phẩm nào.");
+            }
+
+        } catch (error) {
+
+            console.error("Lỗi tải lịch sử mua hàng:", error);
+
+            showMessage(
+                error.message || "Không thể tải lịch sử mua hàng!",
+                "error"
+            );
+        }
+    }
+
+
+    // ==========================================
+    // KHỞI TẠO TRANG
+    // ==========================================
+
+    function initializePage() {
+
+        currentUser = getCurrentUser();
+
+        if (!currentUser) {
+
+            alert("Vui lòng đăng nhập để xem lịch sử mua hàng!");
+
+            window.location.assign("login.html");
+
+            return;
+        }
+
+        loadHistory();
+    }
+
+    initializePage();
+
 </script>
 
 </body>
 </html>
+```
